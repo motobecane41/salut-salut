@@ -14,6 +14,22 @@ ApplicationWindow {
     property var notifications: ({})
     property var pendingPush: null
 
+    // Test switch, like -name / -id: "-open <conversationId>" opens that chat at startup
+    Timer {
+        id: startupOpen
+        property string convId
+        interval: 500
+        onTriggered: app.openConversation(convId)
+    }
+    Component.onCompleted: {
+        var args = Qt.application.arguments
+        var i = args.indexOf("-open")
+        if (i >= 0 && i + 1 < args.length) {
+            startupOpen.convId = args[i + 1]
+            startupOpen.start()
+        }
+    }
+
     function pushWhenReady(url, props) {
         if (pageStack.busy) {
             pendingPush = { url: url, props: props }

@@ -90,7 +90,7 @@ Page {
                 model: chat.conversations
                 delegate: ListItem {
                     id: convItem
-                    contentHeight: Theme.itemSizeMedium
+                    contentHeight: Math.max(Theme.itemSizeMedium, convColumn.height + 2 * Theme.paddingMedium)
                     onClicked: pageStack.push(Qt.resolvedUrl("ChatPage.qml"), { convId: modelData.convId })
 
                     function remove() {
@@ -121,6 +121,7 @@ Page {
                     }
 
                     Column {
+                        id: convColumn
                         anchors {
                             left: convDot.right
                             leftMargin: Theme.paddingMedium
@@ -203,7 +204,7 @@ Page {
                 model: chat.peers
                 delegate: ListItem {
                     id: peerItem
-                    contentHeight: Theme.itemSizeSmall
+                    contentHeight: Math.max(Theme.itemSizeSmall, peerColumn.height + 2 * Theme.paddingMedium)
                     onClicked: {
                         var convId = chat.conversationWithPeer(modelData.peerId)
                         pageStack.push(Qt.resolvedUrl("ChatPage.qml"), { convId: convId })
@@ -221,6 +222,7 @@ Page {
                         dotColor: modelData.statusColor
                     }
                     Column {
+                        id: peerColumn
                         anchors {
                             left: peerDot.right
                             leftMargin: Theme.paddingMedium

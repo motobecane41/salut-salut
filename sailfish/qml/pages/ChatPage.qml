@@ -53,7 +53,7 @@ Page {
 
         header: PageHeader {
             title: page.info.title
-            description: page.info.isGroup ? page.info.members.join(", ") + " · " + page.info.text : page.info.text
+            description: page.info.text   // a group title already lists its members
         }
 
         PullDownMenu {
@@ -113,6 +113,7 @@ Page {
             // invisible, only to size the bubble to its content
             Label { id: measureText; visible: false; text: content; font.pixelSize: Theme.fontSizeSmall }
             Label { id: measureSender; visible: false; text: senderName; font.pixelSize: Theme.fontSizeExtraSmall }
+            Label { id: measureFile; visible: false; text: fileName; font.pixelSize: Theme.fontSizeSmall }
 
             Rectangle {
                 id: bubble
@@ -163,15 +164,18 @@ Page {
                             anchors.verticalCenter: parent.verticalCenter
                         }
                         Column {
-                            width: Math.min(implicitWidth, bubble.maxContent - fileIcon.width - fileRow.spacing)
+                            // sized from standalone measures: binding to its own implicitWidth loops
+                            width: Math.min(Math.max(measureFile.implicitWidth, fileSizeLabel.implicitWidth),
+                                            bubble.maxContent - fileIcon.width - fileRow.spacing)
                             anchors.verticalCenter: parent.verticalCenter
                             Label {
-                                width: Math.min(implicitWidth, parent.width)
+                                width: parent.width
                                 text: fileName
                                 truncationMode: TruncationMode.Fade
                                 font.pixelSize: Theme.fontSizeSmall
                             }
                             Label {
+                                id: fileSizeLabel
                                 text: progress < 1 ? fileSize + " · " + Math.round(progress * 100) + " %" : fileSize
                                 font.pixelSize: Theme.fontSizeExtraSmall
                                 color: Theme.secondaryColor

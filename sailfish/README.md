@@ -30,6 +30,14 @@ https://harbour.jolla.com :
 for t in aarch64 armv7hl i486; do sfdk config --global target=SailfishOS-5.1.0.11-$t; sfdk build; done
 ```
 
+### Options de test
+
+Comme l'app Swift : `-name "Alice" -id "alice-test"` donne une identité séparée
+(historique à part, l'identité normale n'est pas modifiée), et
+`-open <conversationId>` ouvre une conversation au lancement (utile pour les
+captures d'écran). Sailjail refuse les arguments absents de la ligne `Exec` :
+pour ces options, lancer `/usr/bin/harbour-salut-salut` directement.
+
 ## Architecture
 
 ```
