@@ -1,0 +1,48 @@
+name: salut-salut
+base: core24
+version: '1.0'
+summary: Messagerie instantanée locale, sans serveur ni compte
+description: |
+  Salut Salut est une messagerie instantanée pair-à-pair qui fonctionne
+  uniquement sur le réseau local (Wi-Fi/LAN), via découverte Bonjour/mDNS.
+  Aucun compte, aucun serveur, aucun cloud : les messages et fichiers
+  échangés restent entre les appareils participants et ne quittent jamais
+  le réseau local.
+
+license: GPL-3.0-or-later
+grade: stable
+confinement: strict
+
+apps:
+  salut-salut:
+    command: bin/salut-wrapper
+    extensions: [gnome]
+    desktop: usr/share/applications/salut-salut.desktop
+    plugs:
+      - network
+      - network-bind
+      - home
+      - removable-media
+
+parts:
+  salut-salut:
+    plugin: python
+    source: linux
+    python-requirements:
+      - requirements.txt
+    override-build: |
+      craftctl default
+      install -Dm644 "$CRAFT_PART_SRC/resources/salut-salut.desktop" \
+        "$CRAFT_PART_INSTALL/usr/share/applications/salut-salut.desktop"
+      install -Dm644 "$CRAFT_PART_SRC/resources/salut-salut.png" \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/salut-salut.png"
+
+  wrapper:
+    plugin: nil
+    override-build: |
+      mkdir -p "$CRAFT_PART_INSTALL/bin"
+      cat > "$CRAFT_PART_INSTALL/bin/salut-wrapper" << 'WRAPPER_EOF'
+      #!/bin/bash
+      exec python3 -m salut.main "$@"
+      WRAPPER_EOF
+      chmod +x "$CRAFT_PART_INSTALL/bin/salut-wrapper"

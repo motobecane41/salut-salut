@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Salut Salut
+Comment=Messagerie instantanée locale, sans serveur ni compte
+Exec=python3 -m salut.main
+Icon=salut-salut
+Categories=Network;Chat;
+Terminal=false
+StartupNotify=true

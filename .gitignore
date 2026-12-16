@@ -1,0 +1,18 @@
+.DS_Store
+
+# Linux app (Python)
+linux/.venv/
+__pycache__/
+*.pyc
+
+# Sailfish OS app (sfdk build products)
+sailfish/RPMS/
+sailfish/Makefile
+sailfish/*.o
+sailfish/moc_*
+sailfish/harbour-salut-salut
+sailfish/translations/*.qm
+sailfish/translations/harbour-salut-salut.ts
+sailfish/.qmake.stash
+sailfish/.sfdk/
+sailfish/documentation.list

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-salut-salut
+Exec=harbour-salut-salut
+Name=Salut Salut
+
+[X-Sailjail]
+OrganizationName=com.kdetude
+ApplicationName=harbour-salut-salut
+Permissions=Internet;Downloads;Documents;Pictures;Videos;Music
