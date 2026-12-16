@@ -17,3 +17,4 @@ sailfish/.qmake.stash
 sailfish/.sfdk/
 sailfish/documentation.list
 sailfish/.phone
+dist/

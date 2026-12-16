@@ -16,6 +16,27 @@ serveur, sans cloud.
 
 ## Installation
 
+### Paquet prêt à l'emploi (recommandé)
+
+Télécharger `salut-salut-<version>-linux-x86_64.tar.gz` depuis la page
+[Releases](https://github.com/motobecane41/salut-salut/releases), puis :
+
+```bash
+tar xzf salut-salut-*-linux-x86_64.tar.gz
+cd salut-salut-*-linux-x86_64
+./install.sh            # installe pour l'utilisateur courant, sans root
+```
+
+L'app apparaît dans le menu des applications (ou `salut-salut` dans un
+terminal). Aucun Python ni pip n'est nécessaire : Python et Qt sont inclus.
+Fonctionne sur les distributions x86_64 avec glibc 2.35 ou plus récente
+(Ubuntu 22.04+, Linux Mint 21+, Debian 12+, Fedora 36+).
+Désinstaller : `./install.sh --uninstall` (les conversations sont conservées).
+
+Pour reconstruire l'archive (Docker requis) : `linux/packaging/build.sh 1.0`.
+
+### Depuis les sources
+
 ```bash
 cd linux
 python3 -m venv .venv
@@ -120,7 +141,5 @@ depuis 2001-01-01, pas l'epoch Unix).
 
 ## Ce qui manque pour une parité complète
 
-- Empaquetage (`.deb`/`.rpm`/Flatpak) — pour l'instant on lance depuis le
-  venv.
-- Icône d'application et fichier `.desktop` pour l'intégration au menu
-  applications.
+- Paquets `.deb`/`.rpm`/Flatpak (l'archive autonome de la release, avec son
+  `install.sh`, couvre déjà l'installation et l'intégration au menu).
