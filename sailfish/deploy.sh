@@ -2,7 +2,9 @@
 set -e
 cd "$(dirname "$0")"
 APP=harbour-salut-salut
-PHONE=${PHONE:?"usage: PHONE=<IP du téléphone> ./deploy.sh"}
+# IP of the phone: $PHONE, or the first line of sailfish/.phone (not versioned)
+PHONE=${PHONE:-$(head -1 .phone 2>/dev/null)}
+: "${PHONE:?set PHONE=<phone IP> or write it in sailfish/.phone}"
 
 sfdk config --global target=SailfishOS-5.1.0.11-aarch64
 sfdk build

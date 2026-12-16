@@ -8,10 +8,11 @@ même protocole JSON).
 ## Build et installation
 
 ```bash
-PHONE=192.168.x.y ./deploy.sh   # sfdk build (cible SailfishOS-5.1.0.11-aarch64) + install + lancement sur le téléphone
+./deploy.sh          # sfdk build (cible SailfishOS-5.1.0.11-aarch64) + install + lancement sur le téléphone
 ```
 
-Ou `sfdk build` seul, puis le RPM se trouve dans `RPMS/`.
+L'IP du téléphone se lit dans `$PHONE` ou dans `sailfish/.phone` (une ligne,
+non versionné). Ou `sfdk build` seul, puis le RPM se trouve dans `RPMS/`.
 
 ### Jolla Store (Harbour)
 

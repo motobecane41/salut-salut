@@ -4,7 +4,7 @@ Summary:    Local network peer-to-peer chat, no account, no server
 Version:    1.0
 Release:    1
 License:    GPLv3+
-URL:        https://codeberg.org/KDetude/salut-salut
+URL:        https://github.com/motobecane41/salut-salut
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
