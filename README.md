@@ -34,6 +34,11 @@ conversations en silence, contacts bloqués.
 Les détails propres à chaque version sont dans les README de [`linux/`](linux/README.md)
 et de [`sailfish/`](sailfish/README.md).
 
+## Confidentialité
+
+Aucune donnée collectée, aucune connexion à Internet : voir
+[PRIVACY.md](PRIVACY.md).
+
 ## Licence
 
 GPL-3.0-or-later, voir [LICENSE](LICENSE).
