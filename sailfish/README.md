@@ -34,8 +34,8 @@ for t in aarch64 armv7hl i486; do sfdk config --global target=SailfishOS-5.1.0.1
 
 Comme l'app Swift : `-name "Alice" -id "alice-test"` donne une identité séparée
 (historique à part, l'identité normale n'est pas modifiée), et
-`-open <conversationId>` ouvre une conversation au lancement (utile pour les
-captures d'écran). Sailjail refuse les arguments absents de la ligne `Exec` :
+`-open [conversationId]` met la fenêtre au premier plan au lancement et ouvre
+la conversation donnée (utile pour les captures d'écran). Sailjail refuse les arguments absents de la ligne `Exec` :
 pour ces options, lancer `/usr/bin/harbour-salut-salut` directement.
 
 ## Architecture

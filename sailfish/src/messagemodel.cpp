@@ -1,5 +1,8 @@
 #include "messagemodel.h"
 
+#include <QCoreApplication>
+#include <QLocale>
+
 #include <QDateTime>
 #include <QJsonArray>
 
@@ -68,16 +71,19 @@ ChatMessage ChatMessage::fromJson(const QJsonObject &o)
 
 QString formatFileSize(qint64 size)
 {
+    // units are translated (French: o, Ko, Mo, Go), numbers follow the locale
+    const char *units[] = {QT_TRANSLATE_NOOP("MessageModel", "B"), QT_TRANSLATE_NOOP("MessageModel", "KB"),
+                           QT_TRANSLATE_NOOP("MessageModel", "MB"), QT_TRANSLATE_NOOP("MessageModel", "GB")};
     double s = double(size);
-    const char *units[] = {"o", "Ko", "Mo", "Go"};
     int u = 0;
     while (s >= 1024 && u < 3) {
         s /= 1024;
         ++u;
     }
+    const QString unit = QCoreApplication::translate("MessageModel", units[u]);
     if (u == 0)
-        return QString::number(size) + QStringLiteral(" o");
-    return QString::number(s, 'f', 1) + QLatin1Char(' ') + QLatin1String(units[u]);
+        return QLocale().toString(size) + QLatin1Char(' ') + unit;
+    return QLocale().toString(s, 'f', 1) + QLatin1Char(' ') + unit;
 }
 
 MessageModel::MessageModel(QObject *parent)

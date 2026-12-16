@@ -14,18 +14,24 @@ ApplicationWindow {
     property var notifications: ({})
     property var pendingPush: null
 
-    // Test switch, like -name / -id: "-open <conversationId>" opens that chat at startup
+    // Test switch, like -name / -id: "-open [conversationId]" brings the window to the
+    // front at startup (a launch from ssh starts in the background) and opens that chat
     Timer {
         id: startupOpen
         property string convId
         interval: 500
-        onTriggered: app.openConversation(convId)
+        onTriggered: {
+            app.activate()
+            if (convId !== "")
+                app.openConversation(convId)
+        }
     }
     Component.onCompleted: {
         var args = Qt.application.arguments
         var i = args.indexOf("-open")
-        if (i >= 0 && i + 1 < args.length) {
-            startupOpen.convId = args[i + 1]
+        if (i >= 0) {
+            if (i + 1 < args.length && args[i + 1].charAt(0) !== "-")
+                startupOpen.convId = args[i + 1]
             startupOpen.start()
         }
     }
