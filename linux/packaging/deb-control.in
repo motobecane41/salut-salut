@@ -1,0 +1,14 @@
+Package: salut-salut
+Version: @VERSION@
+Section: net
+Priority: optional
+Architecture: amd64
+Installed-Size: @SIZE@
+Depends: libc6 (>= 2.35), libfontconfig1, libxkbcommon0, libxkbcommon-x11-0, libxcb-cursor0, libgl1, libegl1, libdbus-1-3
+Maintainer: Chris <motobecane41@laposte.net>
+Homepage: https://github.com/motobecane41/salut-salut
+Description: chat and share files with devices on your local network
+ Salut Salut finds the other Salut Salut devices on the same Wi-Fi or LAN
+ (mDNS) and lets you chat, one to one or in groups, and send files to them.
+ No account, no server, no internet: messages and files go directly from
+ one device to another. Talks to the Sailfish OS and macOS versions.

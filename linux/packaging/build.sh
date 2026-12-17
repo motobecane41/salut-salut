@@ -3,7 +3,7 @@
 # 22.04, so the binary runs on glibc 2.35 and newer: Ubuntu 22.04+, Mint 21+,
 # Debian 12+, Fedora 36+). Usage, from the repository root:
 #   linux/packaging/build.sh 1.0
-# Result: dist/salut-salut-<version>-linux-x86_64.tar.gz
+# Result: dist/salut-salut-<version>-linux-x86_64.tar.gz and dist/salut-salut_<version>_amd64.deb
 set -e
 VERSION=${1:?usage: build.sh <version>}
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -23,8 +23,27 @@ docker run --rm -v "$ROOT":/src:ro -v "$ROOT/dist":/out -e VERSION="$VERSION" -e
       --add-data "salut/resources:salut/resources" /src/linux/packaging/launcher.py
     NAME=salut-salut-$VERSION-linux-x86_64
     mkdir $NAME && mv dist/salut-salut $NAME/
-    cp /src/linux/packaging/install.sh /src/linux/resources/salut-salut.png /src/LICENSE $NAME/
+    cp /src/linux/packaging/install.sh /src/linux/packaging/salut-salut.desktop.in /src/LICENSE $NAME/
+    cp -r /src/linux/resources/icons $NAME/
     tar czf /out/$NAME.tar.gz $NAME
-    chown $HOST_UID /out/$NAME.tar.gz
+
+    # .deb for Debian, Ubuntu, Linux Mint: the same files under /opt
+    PKG=/build/deb
+    mkdir -p $PKG/DEBIAN $PKG/opt $PKG/usr/bin $PKG/usr/share/applications $PKG/usr/share/doc/salut-salut
+    cp -a $NAME/salut-salut $PKG/opt/
+    ln -s /opt/salut-salut/salut-salut $PKG/usr/bin/salut-salut
+    sed "s|@EXEC@|/usr/bin/salut-salut|" /src/linux/packaging/salut-salut.desktop.in \
+      > $PKG/usr/share/applications/salut-salut.desktop
+    for f in /src/linux/resources/icons/*.png; do
+      s=$(basename $f .png); install -Dm644 $f $PKG/usr/share/icons/hicolor/${s}x${s}/apps/salut-salut.png
+    done
+    cp /src/LICENSE $PKG/usr/share/doc/salut-salut/copyright
+    SIZE=$(du -sk $PKG --exclude=DEBIAN | cut -f1)
+    sed -e "s|@VERSION@|$VERSION|" -e "s|@SIZE@|$SIZE|" /src/linux/packaging/deb-control.in > $PKG/DEBIAN/control
+    cp /src/linux/packaging/deb-postinst $PKG/DEBIAN/postinst && chmod 755 $PKG/DEBIAN/postinst
+    cp /src/linux/packaging/deb-postinst $PKG/DEBIAN/postrm && chmod 755 $PKG/DEBIAN/postrm
+    chmod -R go-w $PKG
+    dpkg-deb --root-owner-group -Zxz --build $PKG /out/salut-salut_${VERSION}_amd64.deb
+    chown $HOST_UID /out/$NAME.tar.gz /out/salut-salut_${VERSION}_amd64.deb
   '
 ls -la "$ROOT/dist"

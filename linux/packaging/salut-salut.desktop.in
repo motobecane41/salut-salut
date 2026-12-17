@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Salut Salut
+GenericName=Local network chat
+GenericName[fr]=Messagerie du réseau local
+Comment=Chat and share files with devices on your local network
+Comment[fr]=Discuter et partager des fichiers avec les appareils du réseau local
+Exec=@EXEC@
+Icon=salut-salut
+Categories=Network;Chat;InstantMessaging;FileTransfer;
+Keywords=chat;message;file;share;lan;wifi;
+Terminal=false
+StartupNotify=true
+StartupWMClass=salut-salut

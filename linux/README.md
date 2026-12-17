@@ -18,22 +18,32 @@ serveur, sans cloud.
 
 ### Paquet prêt à l'emploi (recommandé)
 
-Télécharger `salut-salut-<version>-linux-x86_64.tar.gz` depuis la page
-[Releases](https://github.com/motobecane41/salut-salut/releases), puis :
+Sur la page [Releases](https://github.com/motobecane41/salut-salut/releases) :
 
-```bash
-tar xzf salut-salut-*-linux-x86_64.tar.gz
-cd salut-salut-*-linux-x86_64
-./install.sh            # installe pour l'utilisateur courant, sans root
-```
+- **Debian, Ubuntu, Linux Mint** : télécharger `salut-salut_<version>_amd64.deb`
+  et l'ouvrir (double-clic), ou `sudo apt install ./salut-salut_*_amd64.deb`.
+  Désinstaller : `sudo apt remove salut-salut`.
+- **Autres distributions** (Fedora, Arch…) : télécharger
+  `salut-salut-<version>-linux-x86_64.tar.gz`, puis :
 
-L'app apparaît dans le menu des applications (ou `salut-salut` dans un
-terminal). Aucun Python ni pip n'est nécessaire : Python et Qt sont inclus.
-Fonctionne sur les distributions x86_64 avec glibc 2.35 ou plus récente
-(Ubuntu 22.04+, Linux Mint 21+, Debian 12+, Fedora 36+).
-Désinstaller : `./install.sh --uninstall` (les conversations sont conservées).
+  ```bash
+  tar xzf salut-salut-*-linux-x86_64.tar.gz
+  cd salut-salut-*-linux-x86_64
+  ./install.sh            # installe pour l'utilisateur courant, sans root
+  ```
 
-Pour reconstruire l'archive (Docker requis) : `linux/packaging/build.sh 1.0`.
+  Une entrée de menu et une icône sur le bureau sont créées.
+  Désinstaller : `./install.sh --uninstall`.
+
+Les fichiers `.rpm` de la release sont pour **Sailfish OS** (téléphones), pas
+pour un PC.
+
+Aucun Python ni pip n'est nécessaire : Python et Qt sont inclus. x86_64,
+glibc 2.35 ou plus récente (Ubuntu 22.04+, Linux Mint 21+, Debian 12+,
+Fedora 36+). Les conversations sont conservées à la désinstallation
+(`~/.local/share/salut/`).
+
+Pour reconstruire l'archive et le `.deb` (Docker requis) : `linux/packaging/build.sh 1.1`.
 
 ### Depuis les sources
 
