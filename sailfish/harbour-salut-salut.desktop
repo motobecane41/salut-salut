@@ -4,8 +4,16 @@ X-Nemo-Application-Type=silica-qt5
 Icon=harbour-salut-salut
 Exec=harbour-salut-salut
 Name=Salut Salut
+X-Share-Methods=share;
 
 [X-Sailjail]
 OrganizationName=com.kdetude
 ApplicationName=harbour-salut-salut
 Permissions=Internet;Downloads;Documents;Pictures;Videos;Music
+ExecDBus=harbour-salut-salut
+
+[X-Share Method share]
+Description=Send to a contact
+Description[fr]=Envoyer à un contact
+Capabilities=*
+SupportsMultipleFiles=yes

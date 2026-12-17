@@ -7,10 +7,16 @@ Page {
     allowedOrientations: Orientation.All
 
     property string convId
+    // Text shared from another app, put in the message field to check before sending
+    property string draftText
     property var info: { chat.revision; return chat.conversationInfo(convId) }
     property bool canSend: info.canSend && (info.online || info.isGroup)
 
-    Component.onCompleted: chat.currentConversation = convId
+    Component.onCompleted: {
+        chat.currentConversation = convId
+        if (draftText !== "")
+            input.text = draftText
+    }
     Component.onDestruction: {
         if (chat.currentConversation === convId)
             chat.currentConversation = ""

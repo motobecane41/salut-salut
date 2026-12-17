@@ -13,6 +13,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 import uuid
 from pathlib import Path
 
@@ -35,6 +36,9 @@ from .models import (
 # app). A multiple of 3, so a chunk never carries base64 padding: older Python peers
 # that concatenate the base64 strings before decoding still read it correctly.
 CHUNK_SIZE = 24576
+# Un pair revenu aussi vite après son départ (Wi-Fi qui décroche, téléphone en
+# veille) ne laisse ni « a quitté » ni « est de retour » dans la conversation.
+PRESENCE_BLIP_S = 120
 DATA_DIR = Path.home() / ".local" / "share" / "salut"
 DOWNLOADS_DIR = Path.home() / "Downloads"
 APP_NAME = "Salut Salut"
@@ -98,6 +102,8 @@ class ChatManager(QObject):
             self.known_names = data.get("knownNames", {})
             self.read_counts = data.get("readCounts", {})
             self.muted_conversation_ids = set(data.get("mutedConversationIDs", []))
+            if self._collapse_presence_runs():
+                self._save_history()
             self._update_conversations_list()
         except (json.JSONDecodeError, KeyError) as e:
             print(f"Erreur chargement historique: {e}", file=sys.stderr)
@@ -169,7 +175,7 @@ class ChatManager(QObject):
                 except OSError:
                     pass
             name = self.known_names.get(peer_id, "?")
-            self._append_system_message_to_conversations_with(peer_id, f"{name} a quitté Salut Salut")
+            self._append_presence_message(peer_id, f"{name} a quitté Salut Salut", back=False)
 
         arrived = new_ids - current_ids
         for peer_id in arrived:
@@ -177,7 +183,7 @@ class ChatManager(QObject):
             if peer and self._has_conversation_with(peer_id):
                 self._connect_to_peer(peer)
                 name = self.known_names.get(peer_id, peer.name)
-                self._append_system_message_to_conversations_with(peer_id, f"{name} est de retour")
+                self._append_presence_message(peer_id, f"{name} est de retour", back=True)
 
         merged = []
         for p in peers:
@@ -193,14 +199,42 @@ class ChatManager(QObject):
     def _has_conversation_with(self, peer_id: str) -> bool:
         return any(peer_id in conv_id.split(":") for conv_id in self.messages)
 
-    def _append_system_message_to_conversations_with(self, peer_id: str, text: str):
+    def _append_presence_message(self, peer_id: str, text: str, back: bool):
+        """Les messages de présence d'un pair ne s'empilent pas : un nouveau remplace
+        le précédent si rien n'a été dit entre-temps, et un retour moins de
+        PRESENCE_BLIP_S après un départ efface le « a quitté » sans rien ajouter."""
+        now = time.time()
         for conv_id in list(self.messages):
-            if peer_id in conv_id.split(":"):
-                msg = ChatMessage(sender_name="", content=text, is_system_message=True)
-                self.messages[conv_id].append(msg)
-                self.read_counts[conv_id] = self.read_counts.get(conv_id, 0) + 1
-                self.messages_changed.emit(conv_id)
+            if peer_id not in conv_id.split(":"):
+                continue
+            msgs = self.messages[conv_id]
+            if msgs and msgs[-1].is_system_message and msgs[-1].sender_peer_id == peer_id:
+                blip = back and now - msgs[-1].timestamp < PRESENCE_BLIP_S
+                msgs.pop()
+                self.read_counts[conv_id] = min(self.read_counts.get(conv_id, 0), len(msgs))
+                if blip:
+                    self.messages_changed.emit(conv_id)
+                    continue
+            msgs.append(ChatMessage(sender_name="", content=text, sender_peer_id=peer_id,
+                                    is_system_message=True, timestamp=now))
+            self.read_counts[conv_id] = self.read_counts.get(conv_id, 0) + 1
+            self.messages_changed.emit(conv_id)
         self._save_history()
+
+    def _collapse_presence_runs(self) -> bool:
+        """Historique enregistré avant le regroupement : ne garde que le dernier
+        de chaque suite de messages système consécutifs."""
+        changed = False
+        for conv_id, msgs in self.messages.items():
+            read = self.read_counts.get(conv_id, 0)
+            for i in range(len(msgs) - 2, -1, -1):
+                if msgs[i].is_system_message and msgs[i + 1].is_system_message:
+                    del msgs[i]
+                    if i < read:
+                        read -= 1
+                    changed = True
+            self.read_counts[conv_id] = max(0, read)
+        return changed
 
     # -- Conversations ----------------------------------------------------
 

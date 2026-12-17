@@ -1,6 +1,6 @@
 name: salut-salut
 base: core24
-version: '1.0'
+version: '1.1'
 summary: Messagerie instantanée locale, sans serveur ni compte
 description: |
   Salut Salut est une messagerie instantanée pair-à-pair qui fonctionne

@@ -1,2 +1,7 @@
+* Thu Dec 17 2026 KDetude - 1.1-1
+- Share menu: send text, links, photos and files to a conversation from any app.
+- "has left" / "is back" messages no longer pile up: a short disconnection leaves no trace,
+  and only the latest presence message is kept between two messages.
+
 * Wed Dec 16 2026 KDetude - 1.0-1
 - First Sailfish OS release: local network chat compatible with the macOS, iOS and Linux apps.

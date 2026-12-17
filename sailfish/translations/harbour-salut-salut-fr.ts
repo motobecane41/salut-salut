@@ -22,53 +22,53 @@
 <context>
     <name>ChatManager</name>
     <message>
-        <location filename="../src/chatmanager.cpp" line="214"/>
+        <location filename="../src/chatmanager.cpp" line="219"/>
         <source>Unavailable</source>
         <translation>Indisponible</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="215"/>
+        <location filename="../src/chatmanager.cpp" line="220"/>
         <source>Online</source>
         <translation>En ligne</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="378"/>
+        <location filename="../src/chatmanager.cpp" line="383"/>
         <source>%1 has left Salut Salut</source>
         <translation>%1 a quitté Salut Salut</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="401"/>
+        <location filename="../src/chatmanager.cpp" line="406"/>
         <source>%1 is back</source>
         <translation>%1 est de retour</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="518"/>
-        <location filename="../src/chatmanager.cpp" line="652"/>
+        <location filename="../src/chatmanager.cpp" line="523"/>
+        <location filename="../src/chatmanager.cpp" line="657"/>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="538"/>
+        <location filename="../src/chatmanager.cpp" line="543"/>
         <source>%1/%2 online</source>
         <translation>%1/%2 en ligne</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="546"/>
+        <location filename="../src/chatmanager.cpp" line="551"/>
         <source>Offline</source>
         <translation>Hors ligne</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="855"/>
+        <location filename="../src/chatmanager.cpp" line="900"/>
         <source>Sending %1</source>
         <translation>Envoi de %1</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="1027"/>
+        <location filename="../src/chatmanager.cpp" line="1072"/>
         <source>Receiving %1</source>
         <translation>Réception de %1</translation>
     </message>
     <message>
-        <location filename="../src/chatmanager.cpp" line="1089"/>
+        <location filename="../src/chatmanager.cpp" line="1134"/>
         <source>File received: %1</source>
         <translation>Fichier reçu : %1</translation>
     </message>
@@ -76,53 +76,53 @@
 <context>
     <name>ChatPage</name>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="26"/>
-        <location filename="../qml/pages/ChatPage.qml" line="65"/>
+        <location filename="../qml/pages/ChatPage.qml" line="32"/>
+        <location filename="../qml/pages/ChatPage.qml" line="71"/>
         <source>Send a file</source>
         <translation>Envoyer un fichier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="61"/>
+        <location filename="../qml/pages/ChatPage.qml" line="67"/>
         <source>Enable notifications</source>
         <translation>Activer les notifications</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="61"/>
+        <location filename="../qml/pages/ChatPage.qml" line="67"/>
         <source>Mute notifications</source>
         <translation>Désactiver les notifications</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="73"/>
+        <location filename="../qml/pages/ChatPage.qml" line="79"/>
         <source>No messages yet</source>
         <translation>Aucun message</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="74"/>
+        <location filename="../qml/pages/ChatPage.qml" line="80"/>
         <source>Say hello!</source>
         <translation>Dites bonjour !</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="89"/>
+        <location filename="../qml/pages/ChatPage.qml" line="95"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="94"/>
+        <location filename="../qml/pages/ChatPage.qml" line="100"/>
         <source>Open</source>
         <translation>Ouvrir</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="238"/>
+        <location filename="../qml/pages/ChatPage.qml" line="244"/>
         <source>Message</source>
         <translation>Message</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="239"/>
+        <location filename="../qml/pages/ChatPage.qml" line="245"/>
         <source>%1 is unavailable</source>
         <translation>%1 est indisponible</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="240"/>
+        <location filename="../qml/pages/ChatPage.qml" line="246"/>
         <source>%1 is offline</source>
         <translation>%1 est hors ligne</translation>
     </message>
@@ -273,6 +273,65 @@
     </message>
 </context>
 <context>
+    <name>SharePage</name>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="25"/>
+        <source>%1 is unavailable</source>
+        <translation>%1 est indisponible</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="26"/>
+        <source>%1 is offline</source>
+        <translation>%1 est hors ligne</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/SharePage.qml" line="43"/>
+        <source>%n file(s) could not be sent</source>
+        <translation>
+            <numerusform>%n fichier n&apos;a pas pu être envoyé</numerusform>
+            <numerusform>%n fichiers n&apos;ont pas pu être envoyés</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="55"/>
+        <source>Share with</source>
+        <translation>Partager avec</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/SharePage.qml" line="56"/>
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n fichier</numerusform>
+            <numerusform>%n fichiers</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="57"/>
+        <source>Text</source>
+        <translation>Texte</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="70"/>
+        <source>Conversations</source>
+        <translation>Conversations</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="101"/>
+        <source>On this network</source>
+        <translation>Sur ce réseau</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="112"/>
+        <source>Nobody here yet. Open Salut Salut on another device connected to the same Wi-Fi network.</source>
+        <translation>Personne pour l&apos;instant. Ouvrez Salut Salut sur un autre appareil connecté au même réseau Wi-Fi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharePage.qml" line="113"/>
+        <source>Offline</source>
+        <translation>Hors ligne</translation>
+    </message>
+</context>
+<context>
     <name>StatusDialog</name>
     <message>
         <location filename="../qml/pages/StatusDialog.qml" line="17"/>
@@ -314,9 +373,9 @@
 <context>
     <name>harbour-salut-salut</name>
     <message>
-        <location filename="../qml/harbour-salut-salut.qml" line="81"/>
+        <location filename="../qml/harbour-salut-salut.qml" line="119"/>
         <source>Open</source>
-        <translation type="unfinished">Ouvrir</translation>
+        <translation>Ouvrir</translation>
     </message>
 </context>
 </TS>

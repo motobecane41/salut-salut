@@ -130,7 +130,8 @@ private:
 
     // helpers
     void appendMessage(const QString &convId, const ChatMessage &m);
-    void appendSystemMessage(const QString &peerId, const QString &text);
+    void appendPresenceMessage(const QString &peerId, const QString &text, bool back);
+    void collapsePresenceRuns();
     void conversationsTouched(const QString &convId = QString());
     void maybeNotify(const QString &convId, const QString &title, const QString &body);
     void markRead(const QString &convId);

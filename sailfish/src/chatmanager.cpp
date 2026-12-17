@@ -35,6 +35,10 @@ const int FILE_CHUNK = 24576;
 // that were already there, not peers coming back: no "is back" message for them.
 const qint64 ARRIVAL_QUIET_MS = 10000;
 
+// A peer back this soon after leaving only had a Wi-Fi blip or a sleeping phone:
+// neither "has left" nor "is back" stays in the conversation.
+const qint64 PRESENCE_BLIP_MS = 120000;
+
 qint64 nowMs() { return QDateTime::currentMSecsSinceEpoch(); }
 }
 
@@ -49,6 +53,7 @@ ChatManager::ChatManager(const QString &overrideName, const QString &overrideId,
     m_saveTimer->setSingleShot(true);
     m_saveTimer->setInterval(500);
     connect(m_saveTimer, &QTimer::timeout, this, &ChatManager::saveHistory);
+    collapsePresenceRuns();   // after m_saveTimer: it schedules a save
 
     connect(qGuiApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState) {
         if (appActive() && !m_current.isEmpty())
@@ -375,7 +380,7 @@ void ChatManager::onServicesChanged()
         if (QTcpSocket *s = m_connections.take(id))
             s->abort();
         m_tcpStatuses.remove(id);
-        appendSystemMessage(id, tr("%1 has left Salut Salut").arg(nameFor(id)));
+        appendPresenceMessage(id, tr("%1 has left Salut Salut").arg(nameFor(id)), false);
     }
 
     // A peer whose address or port changed (app restarted) needs a fresh connection
@@ -398,7 +403,7 @@ void ChatManager::onServicesChanged()
             continue;
         connectToPeer(id);
         if (!quiet)
-            appendSystemMessage(id, tr("%1 is back").arg(nameFor(id)));
+            appendPresenceMessage(id, tr("%1 is back").arg(nameFor(id)), true);
     }
 
     conversationsTouched();
@@ -735,17 +740,57 @@ void ChatManager::appendMessage(const QString &convId, const ChatMessage &m)
     conversationsTouched(convId);
 }
 
-void ChatManager::appendSystemMessage(const QString &peerId, const QString &text)
+// Presence messages ("has left", "is back") of one peer do not pile up: a new one
+// replaces the previous one when nothing was said in between, and a return within
+// PRESENCE_BLIP_MS of leaving removes the "has left" without adding anything.
+void ChatManager::appendPresenceMessage(const QString &peerId, const QString &text, bool back)
 {
+    const qint64 now = nowMs();
     for (const QString &convId : m_messages.keys()) {
         if (!convId.split(QLatin1Char(':')).contains(peerId))
             continue;
+        QList<ChatMessage> &list = m_messages[convId];
+        if (!list.isEmpty() && list.last().system && list.last().senderPeerId == peerId) {
+            const bool blip = back && now - list.last().timestamp < PRESENCE_BLIP_MS;
+            list.removeLast();
+            if (m_readCounts.value(convId, 0) > list.size())
+                m_readCounts.insert(convId, list.size());
+            if (blip) {
+                scheduleSave();
+                conversationsTouched(convId);
+                continue;
+            }
+        }
         ChatMessage m;
         m.id = newUuid();
+        m.senderPeerId = peerId;
         m.content = text;
-        m.timestamp = nowMs();
+        m.timestamp = now;
         m.system = true;
         appendMessage(convId, m);
+    }
+}
+
+// History saved before presence messages were collapsed: keep only the last of
+// each run of consecutive system messages.
+void ChatManager::collapsePresenceRuns()
+{
+    for (auto it = m_messages.begin(); it != m_messages.end(); ++it) {
+        QList<ChatMessage> &list = it.value();
+        int read = m_readCounts.value(it.key(), 0);
+        bool changed = false;
+        for (int i = list.size() - 2; i >= 0; --i) {
+            if (list.at(i).system && list.at(i + 1).system) {
+                list.removeAt(i);
+                if (i < read)
+                    --read;
+                changed = true;
+            }
+        }
+        if (changed) {
+            m_readCounts.insert(it.key(), qMax(0, read));
+            scheduleSave();
+        }
     }
 }
 
