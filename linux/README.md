@@ -32,7 +32,7 @@ Sur la page [Releases](https://github.com/motobecane41/salut-salut/releases) :
   ./install.sh            # installe pour l'utilisateur courant, sans root
   ```
 
-  Une entrée de menu et une icône sur le bureau sont créées.
+  Salut Salut apparaît dans le menu des applications (rubrique Internet).
   Désinstaller : `./install.sh --uninstall`.
 
 Les fichiers `.rpm` de la release sont pour **Sailfish OS** (téléphones), pas
