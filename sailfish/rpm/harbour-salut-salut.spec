@@ -1,7 +1,7 @@
 Name:       harbour-salut-salut
 
 Summary:    Local network peer-to-peer chat, no account, no server
-Version:    1.1
+Version:    1.1.1
 Release:    1
 License:    GPLv3+
 URL:        https://github.com/motobecane41/salut-salut

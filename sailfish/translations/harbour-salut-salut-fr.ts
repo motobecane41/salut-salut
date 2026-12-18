@@ -77,52 +77,52 @@
     <name>ChatPage</name>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="32"/>
-        <location filename="../qml/pages/ChatPage.qml" line="71"/>
+        <location filename="../qml/pages/ChatPage.qml" line="84"/>
         <source>Send a file</source>
         <translation>Envoyer un fichier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="67"/>
+        <location filename="../qml/pages/ChatPage.qml" line="80"/>
         <source>Enable notifications</source>
         <translation>Activer les notifications</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="67"/>
+        <location filename="../qml/pages/ChatPage.qml" line="80"/>
         <source>Mute notifications</source>
         <translation>Désactiver les notifications</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="79"/>
+        <location filename="../qml/pages/ChatPage.qml" line="92"/>
         <source>No messages yet</source>
         <translation>Aucun message</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="80"/>
+        <location filename="../qml/pages/ChatPage.qml" line="93"/>
         <source>Say hello!</source>
         <translation>Dites bonjour !</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="95"/>
+        <location filename="../qml/pages/ChatPage.qml" line="108"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="100"/>
+        <location filename="../qml/pages/ChatPage.qml" line="113"/>
         <source>Open</source>
         <translation>Ouvrir</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="244"/>
+        <location filename="../qml/pages/ChatPage.qml" line="267"/>
         <source>Message</source>
         <translation>Message</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="245"/>
+        <location filename="../qml/pages/ChatPage.qml" line="268"/>
         <source>%1 is unavailable</source>
         <translation>%1 est indisponible</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="246"/>
+        <location filename="../qml/pages/ChatPage.qml" line="269"/>
         <source>%1 is offline</source>
         <translation>%1 est hors ligne</translation>
     </message>

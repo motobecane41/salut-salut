@@ -37,10 +37,23 @@ Page {
         }
     }
 
+    // Scrolls to the last message in a bounded number of steps (contentHeight is an
+    // estimate until the last bubbles exist). Not positionViewAtEnd(): with bubbles of
+    // varying heights it could loop forever and freeze the app.
     Timer {
         id: scrollTimer
+        property int tries: 0
         interval: 30
-        onTriggered: list.positionViewAtEnd()
+        onTriggered: {
+            var end = list.originY + list.contentHeight - list.height
+            if (list.contentHeight > list.height && Math.abs(list.contentY - end) > 1 && tries < 20) {
+                ++tries
+                list.contentY = end
+                restart()
+            } else {
+                tries = 0
+            }
+        }
     }
 
     SilicaListView {
@@ -130,7 +143,14 @@ Page {
                 width: Math.min(maxContent, Math.max(isFile ? fileRow.implicitWidth : measureText.implicitWidth,
                                                       showSender ? measureSender.implicitWidth : 0,
                                                       metaLabel.implicitWidth)) + 2 * Theme.paddingMedium
-                height: bubbleColumn.height + 2 * Theme.paddingSmall
+                // Summed from the labels, not bubbleColumn.height: a Column updates its height
+                // one pass late, and the list then lays itself out again and again
+                property real contentHeight: (showSender ? senderLabel.height : 0)
+                    + (isFile ? Math.max(fileIcon.height, nameLabel.height + fileSizeLabel.height)
+                                + (progress < 1 ? Theme.paddingSmall / 2 : 0)
+                              : textLabel.height)
+                    + metaLabel.height
+                height: contentHeight + 2 * Theme.paddingSmall
                 radius: Theme.paddingLarge
                 color: fromMe ? Theme.rgba(Theme.highlightBackgroundColor, 0.45)
                               : Theme.rgba(Theme.primaryColor, 0.1)
@@ -142,6 +162,7 @@ Page {
                     width: bubble.width - 2 * Theme.paddingMedium
 
                     Label {
+                        id: senderLabel
                         visible: showSender
                         width: parent.width
                         text: senderName
@@ -152,6 +173,7 @@ Page {
                     }
 
                     LinkedLabel {
+                        id: textLabel
                         visible: !isFile
                         width: parent.width
                         plainText: content
@@ -175,6 +197,7 @@ Page {
                                             bubble.maxContent - fileIcon.width - fileRow.spacing)
                             anchors.verticalCenter: parent.verticalCenter
                             Label {
+                                id: nameLabel
                                 width: parent.width
                                 text: fileName
                                 truncationMode: TruncationMode.Fade
